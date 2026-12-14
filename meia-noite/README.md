@@ -40,3 +40,28 @@ A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `
 | Microcopy | "Escolha seu medo", "Guardados", "Guardar para a próxima noite", "Sessão da Meia-Noite", "Nada respondeu ao seu chamado. Tente outro medo." |
 
 Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude usa os mesmos 287 pacotes de imagens.
+
+### Banner da home e espaço publicitário
+
+A home abre com um banner rotativo só com a marca (sem filmes): quatro slides de 7 segundos, com pausa, setas, indicadores e gesto de arrastar no celular. A rotação para quando o cursor ou o foco está no banner, quando a aba fica em segundo plano e quando o usuário prefere movimento reduzido.
+
+| Posição | Slide | Ação |
+|---|---|---|
+| 1 | Apague as luzes. Escolha seu medo. | Ir ao catálogo · Sessão da Meia-Noite |
+| 2 | Sessão da Meia-Noite · 23h59 | Sortear a sessão |
+| 3 | **Publicidade** | Slide do anunciante ou convite "Anuncie no Clube do Breu" |
+| 4 | Acervo: total de filmes e filmes por streaming | Recém-chegados · Explorar o acervo |
+
+**Para vender e veicular um anúncio**, edite a lista `ANUNCIOS` no script de `clube-do-breu.html`:
+
+```js
+const ANUNCIOS=[{id:'codigo-da-campanha', marca:'Anunciante', titulo:'Chamada (até 40)', texto:'Apoio (até 110)',
+  cta:'Botão (até 22)', url:'https://...', inicio:'2027-01-01', fim:'2027-01-31',
+  imagem:'ads/codigo.webp', imagemCelular:'ads/codigo-m.webp', exclusivo:false}];
+```
+
+- O slide entra e sai sozinho pelas datas de início e fim. Com mais de um anúncio ativo, cada visita sorteia um.
+- `exclusivo:true` coloca o anúncio como primeiro slide (formato "Exclusividade da home").
+- O link recebe UTM automaticamente (`utm_source=clubedobreu`, `utm_medium=banner_home`, `utm_campaign=<id>`) e é marcado como `rel="sponsored"`.
+- As artes ficam ao lado do HTML (pasta `ads/`): 1600 × 560 px para computador e 800 × 1200 px para celular, WebP ou JPG até 300 KB.
+- Sem anúncio ativo, o slide 3 mostra o convite com o mídia kit (formatos, especificações e um formulário que monta e copia a proposta). O contato comercial exibido no mídia kit fica em `ANUNCIE.contato`.
