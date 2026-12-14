@@ -2,12 +2,14 @@
 
 Guia de 571 filmes de terror nos streamings do Brasil (Netflix, Prime Video, HBO Max e Disney+).
 
+A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 975 filmes em 12 streamings; ver a seção "12 streamings".
+
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Nova versão, com o layout de leitura como padrão |
 | `original.html` | Versão anterior, mantida para comparação |
-| `img/p/` | 573 pôsteres (WebP, 332 px de largura) |
-| `img/b/` | 573 imagens de cena (WebP, 960 px de largura) |
+| `img/p/` | 977 pôsteres (WebP, 332 px de largura); o Meia-Noite usa 573, o Clube do Breu usa todos |
+| `img/b/` | 977 imagens de cena (WebP, 960 px de largura) |
 
 Para usar, abra `index.html` com a pasta `img` ao lado. As imagens funcionam sem internet; se a pasta faltar, o guia volta a buscar as imagens no JustWatch.
 
@@ -22,13 +24,13 @@ Para usar, abra `index.html` com a pasta `img` ao lado. As imagens funcionam sem
 
 ## Versão publicada no Claude
 
-O artefato aceita no máximo 512 arquivos por versão, e o guia tem 1.146 imagens. Na versão publicada, as imagens de cada 2 filmes ficam num pacote `img/k/N.json` (287 pacotes), carregado só quando o card se aproxima da tela. A página e as imagens são as mesmas deste repositório; o modo offline continua sendo `index.html` com a pasta `img/`.
+O artefato aceita no máximo 512 arquivos por versão, e o guia Meia-Noite tem 1.146 imagens. Na versão publicada, as imagens de cada 2 filmes ficam num pacote `img/k/N.json` (287 pacotes), carregado só quando o card se aproxima da tela. A página e as imagens são as mesmas deste repositório; o modo offline continua sendo `index.html` com a pasta `img/`.
 
 A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `downloads`).
 
 ## Clube do Breu — guia com a identidade visual
 
-`clube-do-breu.html` é o mesmo guia (571 filmes, mesmos filtros e dados) com a identidade **Clube do Breu**. Abra com a pasta `img` ao lado, como `index.html`.
+`clube-do-breu.html` é o guia com a identidade **Clube do Breu**, ampliado para 975 filmes em 11 streamings com filtro, mais o catálogo do Darkflix+ (ver "12 streamings" abaixo). Abra com a pasta `img` ao lado, como `index.html`.
 
 | Elemento | Aplicação |
 |---|---|
@@ -39,7 +41,7 @@ A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `
 | Textura | Granulação de filme sobre a página, cantos retos (2 px) |
 | Microcopy | "Escolha seu medo", "Guardados", "Guardar para a próxima noite", "Sessão da Meia-Noite", "Nada respondeu ao seu chamado. Tente outro medo." |
 
-Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude usa os mesmos 287 pacotes de imagens.
+Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude agrupa as imagens de 3 filmes por pacote (326 pacotes + `index.html` = 327 arquivos, abaixo do limite de 512).
 
 ### Banner da home e espaço publicitário
 
@@ -50,7 +52,7 @@ A home abre com um banner rotativo só com a marca (sem filmes): quatro slides d
 | 1 | Apague as luzes. Escolha seu medo. | Ir ao catálogo · Sessão da Meia-Noite |
 | 2 | Sessão da Meia-Noite · 23h59 | Sortear a sessão |
 | 3 | **Publicidade** | Slide do anunciante ou convite "Anuncie no Clube do Breu" |
-| 4 | Acervo: total de filmes e filmes por streaming | Recém-chegados · Explorar o acervo |
+| 4 | Acervo: total de filmes, os seis streamings com mais filmes e a lista dos demais | Recém-chegados · Explorar o acervo |
 
 **Para vender e veicular um anúncio**, edite a lista `ANUNCIOS` no script de `clube-do-breu.html`:
 
@@ -65,3 +67,29 @@ const ANUNCIOS=[{id:'codigo-da-campanha', marca:'Anunciante', titulo:'Chamada (a
 - O link recebe UTM automaticamente (`utm_source=clubedobreu`, `utm_medium=banner_home`, `utm_campaign=<id>`) e é marcado como `rel="sponsored"`.
 - As artes ficam ao lado do HTML (pasta `ads/`): 1600 × 560 px para computador e 800 × 1200 px para celular, WebP ou JPG até 300 KB.
 - Sem anúncio ativo, o slide 3 mostra o convite com o mídia kit (formatos, especificações e um formulário que monta e copia a proposta). O contato comercial exibido no mídia kit fica em `ANUNCIE.contato`.
+
+### 12 streamings
+
+O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ como link de catálogo.
+
+| Streaming | Filmes no guia | Novos nesta edição | Como abre |
+|---|---|---|---|
+| Looke | 283 | 258 | App Looke ou canal no Prime Video |
+| Prime Video | 229 | 41 | App Prime Video |
+| Netflix | 210 | 5 | App Netflix |
+| HBO Max | 140 | 2 | App HBO Max |
+| Disney+ | 85 | 1 | App Disney+ |
+| Telecine | 67 | 52 | Canal Telecine no Prime Video |
+| Universal+ | 67 | 39 | Canal Universal+ no Prime Video |
+| MUBI | 39 | 35 | App MUBI ou canal no Prime Video |
+| Paramount+ | 31 | 18 | App Paramount+ (ou canal Amazon/Apple) |
+| MGM+ | 24 | 24 | Canal MGM+ no Prime Video ou Apple TV |
+| Globoplay | 22 | 17 | App Globoplay |
+| Darkflix+ | só link | — | Site do serviço (sem catálogo público nem registro no JustWatch) |
+
+- **Critério de entrada (novos serviços):** gênero terror no JustWatch Brasil, oferta por assinatura, nota IMDb a partir de 5,0 com pelo menos 1.000 votos e 60 minutos ou mais. Entraram 404 filmes; 75 filmes que já estavam no guia ganharam os links dos novos serviços.
+- **Curadoria:** 6 títulos marcados como terror pelo JustWatch, mas fora do gênero, foram excluídos (ex.: *Assassin's Creed*, *O Pássaro Pintado*). Suspenses policiais, kaiju, comédias e animações familiares entram como gêneros próximos e somem com "Só terror" (86 no total).
+- **Títulos e sinopses** em português do Brasil; 13 sinopses sem versão brasileira foram escritas para o guia. Sinopses longas foram encurtadas para até 360 caracteres.
+- **Trailers:** o JustWatch não informa mais trailers; nos filmes novos o botão abre a busca do trailer no YouTube.
+- **Atualizar pela internet** consulta os 11 serviços, inclusive os canais da Amazon e da Apple, e prefere o link do app próprio quando há os dois.
+- Favoritos, vistos e importação de CSV continuam compatíveis. O CSV exportado ganhou uma coluna por serviço novo.
