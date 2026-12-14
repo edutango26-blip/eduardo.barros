@@ -80,7 +80,7 @@ O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ com
 
 ### Ficha do filme
 
-- **Onde assistir** fica na lateral, logo abaixo da capa e antes de Trailer, Guardar e Já vi. Mostra um botão por streaming, os avisos da oferta, a data em que ela foi registrada e o link "Conferir no JustWatch".
+- **Onde assistir** fica na lateral, logo abaixo da capa e antes de Trailer, Guardar e Já vi. Mostra um botão por streaming e, quando houver, o aviso sobre a oferta. O link "Conferir no JustWatch" só aparece nos filmes sem streaming confirmado.
 - No celular, o bloco fica ao lado da capa e os botões Trailer, Guardar e Já vi aparecem logo abaixo.
 - Script: `sidebar.py`.
 
