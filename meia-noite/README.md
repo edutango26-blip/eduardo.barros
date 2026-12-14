@@ -19,3 +19,9 @@ Para usar, abra `index.html` com a pasta `img` ao lado. As imagens funcionam sem
 - **Imagens locais:** pôsteres e imagens de cena de todos os filmes, baixados do JustWatch Brasil e salvos em `img/`.
 - **Ficha do filme** com faixa de imagem de cena no topo.
 - Remoção em massa da lista com confirmação em dois cliques, no lugar da janela `confirm()`.
+
+## Versão publicada no Claude
+
+O artefato aceita no máximo 512 arquivos por versão, e o guia tem 1.146 imagens. Na versão publicada, as imagens de cada 2 filmes ficam num pacote `img/k/N.json` (287 pacotes), carregado só quando o card se aproxima da tela. A página e as imagens são as mesmas deste repositório; o modo offline continua sendo `index.html` com a pasta `img/`.
+
+A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `downloads`).
