@@ -72,6 +72,13 @@ const ANUNCIOS=[{id:'codigo-da-campanha', marca:'Anunciante', titulo:'Chamada (a
 
 O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ como link de catálogo.
 
+### Trailers em janela
+
+- No site (GitHub Pages: `https://edutango26-blip.github.io/eduardo.barros/`), o botão **Trailer** abre o vídeo do YouTube numa janela sobre a página; fecha com Esc, com o X ou clicando fora, e o vídeo para ao fechar.
+- No link do Claude e no arquivo aberto do computador, o mesmo botão abre o YouTube numa aba: o visualizador do Claude não reproduz vídeos de outros sites, e o YouTube recusa vídeo embutido em arquivo local.
+- 967 dos 975 filmes têm trailer. Os 396 dos filmes novos foram buscados no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 8 sem resultado confiável continuam com "Buscar trailer".
+- Scripts: `pick.py` escolhe o trailer de cada busca e `trailer_popup.py` aplica os IDs e a janela ao HTML final.
+
 Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista continua no modo escolhido nas visitas seguintes.
 
 | Streaming | Filmes no guia | Novos nesta edição | Como abre |
