@@ -136,6 +136,29 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 - **Atualizar pela internet** consulta os 11 serviços, inclusive os canais da Amazon e da Apple, e prefere o link do app próprio quando há os dois.
 - Favoritos, vistos e importação de CSV continuam compatíveis. O CSV exportado ganhou uma coluna por serviço novo.
 
+### Filtros por data, origem e classificação
+
+**Ordenar por** saiu do painel lateral e fica na barra de resultados, ao lado de Sortear e Selecionar todos, visível sem rolar também no celular.
+
+| Controle | Opções |
+|---|---|
+| Ordenar por | Ordem sugerida, chegada mais recente ao streaming, lançamento mais recente, lançamento mais antigo, em alta agora (popularidade TMDB), maior nota IMDb, mais votados no IMDb, mais curtos, título de A a Z |
+| Lançamento | Últimos 12 meses, 2026, 2025, décadas de 1970 a 2020, antes de 1970 |
+| Chegada ao streaming | Últimos 7 dias, 30 dias, 3 meses ou 12 meses |
+| País de origem | Regiões (fora dos Estados Unidos, Ásia, Europa, América Latina, países nórdicos) e 37 países; coproduções contam para todos os países |
+| Classificação indicativa | Livre a 12 anos, até 14, até 16, somente 18 |
+| Temporadas | Só em Séries: temporada única, 2 a 4, 5 ou mais |
+| Joias escondidas | IMDb 7+ com menos de 25 mil votos (110 títulos) |
+| Atalhos novos | Chegaram em 30 dias (55), Lançamentos recentes (65), Joias escondidas (110), Terror asiático (242) |
+
+- **Ficha:** data completa de lançamento, país (ou países), selo de classificação indicativa e, abaixo de Onde assistir, a data de chegada a cada streaming ("Prime Video desde 01/08/2026").
+- **Cartões:** ao ordenar ou filtrar por chegada, cada capa mostra "Chegou em 12/12/2026 · Netflix". Com streamings selecionados, vale a chegada mais recente entre eles.
+- **Datas de referência:** a chegada é contada até 14/12/2026 (data da edição) ou até a data da última atualização pela internet. "Últimos 12 meses" em Lançamento usa a mesma referência.
+- **Fonte:** JustWatch Brasil, título a título (1.512 de 1.512). Lançamento em 1.506 títulos, país em 1.512, classificação em 1.229, data de chegada em 1.220.
+- **Datas ausentes:** o JustWatch marca ofertas antigas com uma data genérica de julho de 2000 (Netflix, Looke, Globoplay e MUBI). Essas chegadas ficam em branco e vão para o fim da ordenação por chegada.
+- **Atualizar pela internet** traz os mesmos campos e aplica as mesmas regras. Atualizações salvas antes desta versão recebem lançamento, país e classificação do acervo.
+- Scripts: `filters/fetch_meta.py` (coleta), `filters/enrich.py` (gravação nas fichas) e `filters/date_filters.py` (página).
+
 ### Edição de 14/12/2026
 
 Nova conferência de todo o acervo no JustWatch Brasil, com os filmes que ainda não estavam no guia.
