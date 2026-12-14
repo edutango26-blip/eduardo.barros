@@ -2,14 +2,14 @@
 
 Guia de 571 filmes de terror nos streamings do Brasil (Netflix, Prime Video, HBO Max e Disney+).
 
-A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 975 filmes em 12 streamings; ver a seção "12 streamings".
+A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 975 filmes e 253 séries em 12 streamings; ver as seções "12 streamings" e "Séries".
 
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Nova versão, com o layout de leitura como padrão |
 | `original.html` | Versão anterior, mantida para comparação |
-| `img/p/` | 977 pôsteres (WebP, 332 px de largura); o Meia-Noite usa 573, o Clube do Breu usa todos |
-| `img/b/` | 977 imagens de cena (WebP, 960 px de largura) |
+| `img/p/` | 1.230 pôsteres (WebP, 332 px de largura); o Meia-Noite usa 573, o Clube do Breu usa todos |
+| `img/b/` | 1.230 imagens de cena (WebP, 960 px de largura) |
 
 Para usar, abra `index.html` com a pasta `img` ao lado. As imagens funcionam sem internet; se a pasta faltar, o guia volta a buscar as imagens no JustWatch.
 
@@ -52,7 +52,7 @@ A home abre com um banner rotativo só com a marca (sem filmes): quatro slides d
 | 1 | Apague as luzes. Escolha seu medo. | Ir ao catálogo · Sessão da Meia-Noite |
 | 2 | Sessão da Meia-Noite · 23h59 | Sortear a sessão |
 | 3 | **Publicidade** | Slide do anunciante ou convite "Anuncie no Clube do Breu" |
-| 4 | Acervo: total de filmes, os seis streamings com mais filmes e a lista dos demais | Recém-chegados · Explorar o acervo |
+| 4 | Acervo: total de títulos, quantos são filmes e séries, os seis streamings com mais títulos e a lista dos demais | Recém-chegados · Explorar o acervo |
 
 **Para vender e veicular um anúncio**, edite a lista `ANUNCIOS` no script de `clube-do-breu.html`:
 
@@ -77,6 +77,31 @@ O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ com
 - O botão **Trailer** abre o vídeo no YouTube numa aba nova, no arquivo, no link do Claude e em qualquer site.
 - 967 dos 975 filmes têm trailer. Os 396 dos filmes novos foram buscados no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 8 sem resultado confiável continuam com "Buscar trailer".
 - Scripts: `pick.py` escolhe o trailer de cada busca e `trailer_ids.py` grava os IDs no HTML final.
+
+### Séries
+
+O Clube do Breu inclui 253 séries (173 de terror e 80 de gêneros próximos) nos mesmos 11 streamings.
+
+- **Seletor Tudo / Filmes / Séries** no topo dos filtros. A escolha fica salva no navegador; em "Séries" o filtro de duração some.
+- Na ordem sugerida, as séries aparecem intercaladas aos filmes (uma a cada quatro filmes). Na capa, o selo **Série** identifica cada uma; a ficha mostra "Série de terror" e o número de temporadas no lugar da duração.
+- **Critério:** gênero terror no JustWatch Brasil, oferta por assinatura num dos 11 streamings, nota IMDb a partir de 5,0 e pelo menos mil votos. Ficam de fora reality shows e documentários, além de 4 títulos fora do gênero numa revisão manual (*Os Indomáveis*, *Lista Negra: Redenção*, *Kamen Rider Kuuga* e *Monstros: Irmãos Menendez*). Animações, séries infantis e as dramatizações de *Dahmer* e *John Wayne Gacy* aparecem como gênero relacionado (somem com "Só terror").
+- A Sessão da Meia-Noite e a atualização pela internet continuam só com filmes; as séries permanecem no acervo mesmo depois de uma atualização.
+- Scripts: `fetch_series.py` (coleta), `convert_series.py` (seleção e fichas), `merge.py` (junta ao acervo), `series_page.py` (página) e `pick_series.py` (trailers).
+
+| Streaming | Séries |
+|---|---|
+| Netflix | 141 |
+| Prime Video | 41 |
+| HBO Max | 35 |
+| Disney+ | 28 |
+| Paramount+ | 12 |
+| Globoplay | 7 |
+| Universal+ | 4 |
+| MGM+ | 2 |
+| MUBI | 2 |
+| Looke | 1 |
+
+Telecine não tem série de terror com oferta de assinatura no JustWatch Brasil.
 
 ### Ficha do filme
 
