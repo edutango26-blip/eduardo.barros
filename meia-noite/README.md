@@ -109,7 +109,8 @@ Telecine não tem série de terror com oferta de assinatura no JustWatch Brasil.
 
 - **Onde assistir** fica na lateral, logo abaixo da capa e antes de Trailer, Guardar e Já vi. Mostra um botão por streaming e, quando houver, o aviso sobre a oferta. O link "Conferir no JustWatch" só aparece nos filmes sem streaming confirmado.
 - No celular, o bloco fica ao lado da capa e os botões Trailer, Guardar e Já vi aparecem logo abaixo.
-- Script: `sidebar.py`.
+- **Se você gosta desse estilo**: as duas sugestões do fim da ficha mostram a capa ao lado do título, da nota e dos streamings.
+- Scripts: `sidebar.py` e `suggest_cover.py`.
 
 Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista continua no modo escolhido nas visitas seguintes.
 

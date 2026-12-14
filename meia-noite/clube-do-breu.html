@@ -545,6 +545,7 @@ dialog{background:var(--panel);border-color:#2a2a30}
  .details aside .more{grid-column:1/-1;justify-self:start;margin-top:-4px}
 }
 </style>
+<style id="suggest-cover">.suggestions button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:8px 14px 8px 8px}.sgPic{display:block;width:64px;aspect-ratio:2/3;background:radial-gradient(ellipse at 60% 0%,#4a0a12,#19191d 73%);border-radius:2px;overflow:hidden}.sgPic img{display:block;width:100%;height:100%;object-fit:cover}.sgTxt b{overflow-wrap:anywhere}</style>
 <style id="series">
 .kinds{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 20px;border:1px solid #3c3c3f;border-radius:2px;overflow:hidden}
 .kinds button{min-height:42px;padding:8px 6px;border:0;background:transparent;color:var(--muted);font:700 .9375rem/1.2 var(--ui);cursor:pointer}
@@ -1015,7 +1016,7 @@ function similar(r){
  const strict=options().strict;const targets=list.filter(x=>x.id!==r.id&&!seen.has(x.id)&&(!selected.size||Object.keys(x.p).some(k=>selected.has(k)))&&(!strict||!x.rel));
  const weight=x=>[...r.g].reduce((n,g,i)=>n+(x.g.includes(g)?((!i?6:2)+(x.g[0]===g?2:0)):0),0);
  const near=targets.map(x=>[x,weight(x)]).filter(([,w])=>w>0).sort(([a,i],[b,j])=>j-i||b.s-a.s).slice(0,2);
- return near.length?'<h3>Se você gosta desse estilo</h3><div class="suggestions">'+near.map(([x])=>'<button data-open="'+esc(x.id)+'"><b>'+esc(x.t)+'</b><small><i>★ '+rating(x)+'</i> · '+Object.keys(x.p).map(k=>P[k]).join(' / ')+'</small></button>').join('')+'</div>':''
+ return near.length?'<h3>Se você gosta desse estilo</h3><div class="suggestions">'+near.map(([x])=>'<button data-open="'+esc(x.id)+'"><span class="sgPic" aria-hidden="true">'+(pic(x)?'<img loading="lazy" decoding="async" alt="" src="'+esc(pic(x))+'"'+spare(x,'p')+'>':'')+'</span><span class="sgTxt"><b>'+esc(x.t)+'</b><small><i>★ '+rating(x)+'</i> · '+Object.keys(x.p).map(k=>P[k]).join(' / ')+'</small></span></button>').join('')+'</div>':''
 }
 function parseSelection(text){
  const data=text.replace(/^\ufeff/,'').trim(),rows=[];let line=[],cell='',quoted=false;
