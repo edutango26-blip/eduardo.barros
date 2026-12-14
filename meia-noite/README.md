@@ -2,7 +2,7 @@
 
 Guia de 571 filmes de terror nos streamings do Brasil (Netflix, Prime Video, HBO Max e Disney+).
 
-A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 975 filmes e 253 séries em 12 streamings; ver as seções "12 streamings" e "Séries".
+A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 1.258 filmes e 253 séries em 12 streamings; ver as seções "12 streamings", "Séries" e "Edição de 14/12/2026".
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -30,7 +30,7 @@ A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `
 
 ## Clube do Breu — guia com a identidade visual
 
-`clube-do-breu.html` é o guia com a identidade **Clube do Breu**, ampliado para 975 filmes em 11 streamings com filtro, mais o catálogo do Darkflix+ (ver "12 streamings" abaixo). Abra com a pasta `img` ao lado, como `index.html`.
+`clube-do-breu.html` é o guia com a identidade **Clube do Breu**, ampliado para 1.258 filmes em 11 streamings com filtro, mais o catálogo do Darkflix+ (ver "12 streamings" abaixo). Abra com a pasta `img` ao lado, como `index.html`.
 
 | Elemento | Aplicação |
 |---|---|
@@ -75,7 +75,7 @@ O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ com
 ### Trailers
 
 - O botão **Trailer** abre o vídeo no YouTube numa aba nova, no arquivo, no link do Claude e em qualquer site.
-- 967 dos 975 filmes têm trailer. Os 396 dos filmes novos foram buscados no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 8 sem resultado confiável continuam com "Buscar trailer".
+- 1.247 dos 1.258 filmes têm trailer. Nos filmes acrescentados ao acervo original, o trailer foi buscado no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 11 sem resultado confiável continuam com "Buscar trailer".
 - Scripts: `pick.py` escolhe o trailer de cada busca e `trailer_ids.py` grava os IDs no HTML final.
 
 ### Séries
@@ -86,7 +86,7 @@ O Clube do Breu inclui 253 séries (173 de terror e 80 de gêneros próximos) no
 - Na ordem sugerida, as séries aparecem intercaladas aos filmes (uma a cada quatro filmes). Na capa, o selo **Série** identifica cada uma; a ficha mostra "Série de terror" e o número de temporadas no lugar da duração.
 - **Critério:** gênero terror no JustWatch Brasil, oferta por assinatura num dos 11 streamings, nota IMDb a partir de 5,0 e pelo menos mil votos. Ficam de fora reality shows e documentários, além de 4 títulos fora do gênero numa revisão manual (*Os Indomáveis*, *Lista Negra: Redenção*, *Kamen Rider Kuuga* e *Monstros: Irmãos Menendez*). Animações, séries infantis e as dramatizações de *Dahmer* e *John Wayne Gacy* aparecem como gênero relacionado (somem com "Só terror").
 - A Sessão da Meia-Noite continua só com filmes.
-- **Atualizar pela internet** traz filmes e séries, com o critério do guia para o que é novo: filmes com IMDb a partir de 5,0, mil votos e 60 minutos ou mais (sem as 6 exclusões da revisão); séries com IMDb a partir de 5,0 e mil votos, sem reality show e documentário (sem os 4 títulos excluídos). Filmes e séries que já estão no guia sempre entram e mantêm ficha, imagens e trailer; a mensagem final informa quantos títulos ficaram abaixo do critério. Na consulta de 14/12/2026: 1.233 filmes (923 do guia e 310 novos) e 256 séries; 1.393 títulos ficaram de fora — sem o critério, seriam 2.530 filmes. O número de temporadas vem do JustWatch. Uma atualização gravada antes desta versão, só com filmes, continua exibindo as séries do guia até a próxima consulta.
+- **Atualizar pela internet** traz filmes e séries, com o critério do guia para o que é novo: terror na ficha do JustWatch, IMDb a partir de 5,0 e mil votos; filmes com 60 minutos ou mais e sem documentário (sem as 11 exclusões da revisão); séries sem reality show e documentário (sem os 4 títulos excluídos). Filmes e séries que já estão no guia sempre entram e mantêm ficha, imagens e trailer; a mensagem final informa quantos títulos ficaram abaixo do critério. Na consulta de 14/12/2026, depois da nova edição: 1.206 filmes e 253 séries, todos já no guia; 1.423 títulos ficaram abaixo do critério. Os 52 filmes do guia que o JustWatch não lista como terror (suspenses e gêneros próximos) não aparecem na consulta, mas seguem no acervo da edição. O número de temporadas vem do JustWatch. Uma atualização gravada antes desta versão, só com filmes, continua exibindo as séries do guia até a próxima consulta.
 - Na lateral, o total de cada streaming acompanha o seletor Tudo / Filmes / Séries.
 - Scripts: `fetch_series.py` (coleta), `convert_series.py` (seleção e fichas), `merge.py` (junta ao acervo), `series_page.py` (página), `live_series.py` (atualização pela internet) e `pick_series.py` (trailers).
 
@@ -114,20 +114,20 @@ Telecine não tem série de terror com oferta de assinatura no JustWatch Brasil.
 
 Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista continua no modo escolhido nas visitas seguintes.
 
-| Streaming | Filmes no guia | Novos nesta edição | Como abre |
-|---|---|---|---|
-| Looke | 283 | 258 | App Looke ou canal no Prime Video |
-| Prime Video | 229 | 41 | App Prime Video |
-| Netflix | 210 | 5 | App Netflix |
-| HBO Max | 140 | 2 | App HBO Max |
-| Disney+ | 85 | 1 | App Disney+ |
-| Telecine | 67 | 52 | Canal Telecine no Prime Video |
-| Universal+ | 67 | 39 | Canal Universal+ no Prime Video |
-| MUBI | 39 | 35 | App MUBI ou canal no Prime Video |
-| Paramount+ | 31 | 18 | App Paramount+ (ou canal Amazon/Apple) |
-| MGM+ | 24 | 24 | Canal MGM+ no Prime Video ou Apple TV |
-| Globoplay | 22 | 17 | App Globoplay |
-| Darkflix+ | só link | — | Site do serviço (sem catálogo público nem registro no JustWatch) |
+| Streaming | Filmes no guia | Entraram com os 12 streamings | Entraram em 14/12/2026 | Como abre |
+|---|---|---|---|---|
+| Prime Video | 372 | 41 | 142 | App Prime Video |
+| Netflix | 291 | 5 | 81 | App Netflix |
+| Looke | 284 | 258 | — | App Looke ou canal no Prime Video |
+| HBO Max | 180 | 2 | 40 | App HBO Max |
+| Disney+ | 108 | 1 | 23 | App Disney+ |
+| Universal+ | 75 | 39 | — | Canal Universal+ no Prime Video |
+| Telecine | 71 | 52 | — | Canal Telecine no Prime Video |
+| MUBI | 39 | 35 | — | App MUBI ou canal no Prime Video |
+| Paramount+ | 34 | 18 | — | App Paramount+ (ou canal Amazon/Apple) |
+| MGM+ | 24 | 24 | — | Canal MGM+ no Prime Video ou Apple TV |
+| Globoplay | 23 | 17 | — | App Globoplay |
+| Darkflix+ | só link | — | — | Site do serviço (sem catálogo público nem registro no JustWatch) |
 
 - **Critério de entrada (novos serviços):** gênero terror no JustWatch Brasil, oferta por assinatura, nota IMDb a partir de 5,0 com pelo menos 1.000 votos e 60 minutos ou mais. Entraram 404 filmes; 75 filmes que já estavam no guia ganharam os links dos novos serviços.
 - **Curadoria:** 6 títulos marcados como terror pelo JustWatch, mas fora do gênero, foram excluídos (ex.: *Assassin's Creed*, *O Pássaro Pintado*). Suspenses policiais, kaiju, comédias e animações familiares entram como gêneros próximos e somem com "Só terror" (86 no total).
@@ -135,3 +135,24 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 - **Trailers:** o JustWatch não informa mais trailers; nos filmes novos eles foram buscados direto no YouTube (ver "Trailers" acima).
 - **Atualizar pela internet** consulta os 11 serviços, inclusive os canais da Amazon e da Apple, e prefere o link do app próprio quando há os dois.
 - Favoritos, vistos e importação de CSV continuam compatíveis. O CSV exportado ganhou uma coluna por serviço novo.
+
+### Edição de 14/12/2026
+
+Nova conferência de todo o acervo no JustWatch Brasil, com os filmes que ainda não estavam no guia.
+
+| Indicador | Edição anterior | Esta edição |
+|---|---|---|
+| Filmes | 975 | 1.258 |
+| Séries | 253 | 253 |
+| Ofertas de assinatura | 1.470 | 1.774 |
+| Títulos de gêneros próximos | 166 | 224 |
+| Fichas em "Oferta a confirmar" | 2 | 1 |
+
+- **Filmes novos:** 282, pelo mesmo critério (terror na ficha do JustWatch, IMDb a partir de 5,0 com mil votos, 60 minutos ou mais), ordenados por popularidade em **Recém-chegados**. Prime Video (142), Netflix (81), HBO Max (40) e Disney+ (23) concentram as entradas; 58 entram como gênero próximo (animações, família e suspenses em que o terror é secundário).
+- **Revisão dos candidatos:** ficaram de fora 17 filmes sem terror na ficha (o filtro de gênero do JustWatch devolve títulos vizinhos), 5 documentários e 5 títulos fora do gênero (*Mistério no Mediterrâneo*, *Código de Silêncio*, *Shimmer Lake*, *Assassinato de Elite* e *A Última Canção*).
+- **Ofertas:** notas e temporadas atualizadas em todo o acervo; 14 títulos ganharam streaming (Universal+, Telecine, Paramount+, Looke, Globoplay e Prime Video) e nenhum perdeu. *O Massacre da Serra Elétrica 2* voltou ao acervo pelo Prime Video; *Copycat — A Vida Imita a Morte* segue em "Oferta a confirmar".
+- **Filmes fora da listagem de terror:** 53 filmes do guia não aparecem na listagem de terror do JustWatch. Consultados um a um, 52 seguem com assinatura (são suspenses e gêneros próximos); só *Copycat* está sem oferta.
+- **Séries:** nenhuma nova. As 3 candidatas (*Dark Winds*, *Fúria* e *Terra de Pecados*) não têm terror na ficha.
+- **Fichas:** 282 pôsteres e 281 imagens de cena; 29 sinopses sem versão brasileira foram escritas para o guia; 4 títulos corrigidos (*A Menina que Matou os Pais: A Confissão*, *Baixio das Bestas*, *Desaparecer por Completo* e *Bouma*).
+- **Trailers:** 279 dos 282 filmes novos, buscados no YouTube; 16 escolhas foram conferidas à mão (homônimos, canais de notícias e títulos em escrita não latina).
+- Scripts: `fetch_edition.py` (coleta), `analyze.py` (cruzamento com o acervo), `build_edition.py` (montagem), `harvest_edition.py` (imagens) e `edition_texts.py` (textos).
