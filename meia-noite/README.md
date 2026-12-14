@@ -78,6 +78,12 @@ O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ com
 - 967 dos 975 filmes têm trailer. Os 396 dos filmes novos foram buscados no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 8 sem resultado confiável continuam com "Buscar trailer".
 - Scripts: `pick.py` escolhe o trailer de cada busca e `trailer_ids.py` grava os IDs no HTML final.
 
+### Ficha do filme
+
+- **Onde assistir** fica na lateral, logo abaixo da capa e antes de Trailer, Guardar e Já vi. Mostra um botão por streaming, os avisos da oferta, a data em que ela foi registrada e o link "Conferir no JustWatch".
+- No celular, o bloco fica ao lado da capa e os botões Trailer, Guardar e Já vi aparecem logo abaixo.
+- Script: `sidebar.py`.
+
 Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista continua no modo escolhido nas visitas seguintes.
 
 | Streaming | Filmes no guia | Novos nesta edição | Como abre |
