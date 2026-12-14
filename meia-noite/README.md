@@ -98,6 +98,6 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 - **Critério de entrada (novos serviços):** gênero terror no JustWatch Brasil, oferta por assinatura, nota IMDb a partir de 5,0 com pelo menos 1.000 votos e 60 minutos ou mais. Entraram 404 filmes; 75 filmes que já estavam no guia ganharam os links dos novos serviços.
 - **Curadoria:** 6 títulos marcados como terror pelo JustWatch, mas fora do gênero, foram excluídos (ex.: *Assassin's Creed*, *O Pássaro Pintado*). Suspenses policiais, kaiju, comédias e animações familiares entram como gêneros próximos e somem com "Só terror" (86 no total).
 - **Títulos e sinopses** em português do Brasil; 13 sinopses sem versão brasileira foram escritas para o guia. Sinopses longas foram encurtadas para até 360 caracteres.
-- **Trailers:** o JustWatch não informa mais trailers; nos filmes novos o botão abre a busca do trailer no YouTube.
+- **Trailers:** o JustWatch não informa mais trailers; nos filmes novos eles foram buscados direto no YouTube (ver "Trailers" acima).
 - **Atualizar pela internet** consulta os 11 serviços, inclusive os canais da Amazon e da Apple, e prefere o link do app próprio quando há os dois.
 - Favoritos, vistos e importação de CSV continuam compatíveis. O CSV exportado ganhou uma coluna por serviço novo.
