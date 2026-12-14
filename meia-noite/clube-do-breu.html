@@ -580,7 +580,7 @@ dialog{background:var(--panel);border-color:#2a2a30}
 <div class="main">
 <div id="filtersInfo" aria-live="polite"></div>
 <div class="results"><div class="resultCount" aria-live="polite" id="total"></div>
-<div id="mode" role="group" aria-label="Visualização"><button data-mode="read" aria-label="Leitura: imagem de cena, sinopse e onde assistir" title="Leitura" aria-pressed="true"><svg aria-hidden="true"><use href="#readview"/></svg><span>Leitura</span></button><button data-mode="grid" aria-label="Exibir capas" title="Capas" aria-pressed="false"><svg aria-hidden="true"><use href="#gridIcon"/></svg><span>Capas</span></button><button data-mode="list" aria-label="Lista compacta com sinopses" title="Lista" aria-pressed="false"><svg aria-hidden="true"><use href="#listview"/></svg><span>Lista</span></button></div></div>
+<div id="mode" role="group" aria-label="Visualização"><button data-mode="read" aria-label="Leitura: imagem de cena, sinopse e onde assistir" title="Leitura" aria-pressed="false"><svg aria-hidden="true"><use href="#readview"/></svg><span>Leitura</span></button><button data-mode="grid" aria-label="Exibir capas" title="Capas" aria-pressed="true"><svg aria-hidden="true"><use href="#gridIcon"/></svg><span>Capas</span></button><button data-mode="list" aria-label="Lista compacta com sinopses" title="Lista" aria-pressed="false"><svg aria-hidden="true"><use href="#listview"/></svg><span>Lista</span></button></div></div>
 <div class="tools"><button id="lucky" class="tool" data-a="random"><svg aria-hidden="true"><use href="#roll"/></svg>Sortear</button>
 <button id="bulk" class="tool" data-a="bulk"></button>
 <button id="export" class="action light" data-a="export" hidden><svg aria-hidden="true"><use href="#download"/></svg>Exportar lista</button><button id="backup" class="tool" data-a="backup" hidden><svg aria-hidden="true"><use href="#download"/></svg>Salvar backup</button><button id="bring" class="tool" data-a="import" hidden><svg aria-hidden="true"><use href="#upload"/></svg>Importar CSV</button><input type="file" id="infile" accept=".csv,text/csv" hidden></div>
@@ -944,7 +944,7 @@ async function sync(){
  setStatus((ctrl.signal.aborted&&ctrl.signal.reason==='cancel'?'Consulta cancelada.':'Não foi possível concluir a consulta ao JustWatch. Use as seções de terror acima para conferir o catálogo dos serviços.')+' A lista em exibição foi mantida.');
  }finally{request=null;$('cancel').hidden=true;$('fetch').disabled=$('switch').disabled=false}
 }
-let display=['read','grid','list'].includes(read('layout','read'))?read('layout','read'):'read';
+let display=['read','grid','list'].includes(read('layout','grid'))?read('layout','grid'):'grid';
 function readCard(r){
  const name=esc(r.t),id=esc(r.id),sel=saved.has(r.id),watched=seen.has(r.id),src=shot(r),credit=[orig(r),r.dir?'Direção de '+r.dir:''].filter(Boolean).join(' · ');
  return '<article class="card read'+(watched?' isSeen':'')+'"><button class="still" data-open="'+id+'" aria-label="Abrir ficha de '+name+'">'

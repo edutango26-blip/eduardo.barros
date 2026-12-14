@@ -72,6 +72,8 @@ const ANUNCIOS=[{id:'codigo-da-campanha', marca:'Anunciante', titulo:'Chamada (a
 
 O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ como link de catálogo.
 
+Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista continua no modo escolhido nas visitas seguintes.
+
 | Streaming | Filmes no guia | Novos nesta edição | Como abre |
 |---|---|---|---|
 | Looke | 283 | 258 | App Looke ou canal no Prime Video |
