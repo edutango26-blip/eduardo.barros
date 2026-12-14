@@ -85,8 +85,10 @@ O Clube do Breu inclui 253 séries (173 de terror e 80 de gêneros próximos) no
 - **Seletor Tudo / Filmes / Séries** no topo dos filtros. A escolha fica salva no navegador; em "Séries" o filtro de duração some.
 - Na ordem sugerida, as séries aparecem intercaladas aos filmes (uma a cada quatro filmes). Na capa, o selo **Série** identifica cada uma; a ficha mostra "Série de terror" e o número de temporadas no lugar da duração.
 - **Critério:** gênero terror no JustWatch Brasil, oferta por assinatura num dos 11 streamings, nota IMDb a partir de 5,0 e pelo menos mil votos. Ficam de fora reality shows e documentários, além de 4 títulos fora do gênero numa revisão manual (*Os Indomáveis*, *Lista Negra: Redenção*, *Kamen Rider Kuuga* e *Monstros: Irmãos Menendez*). Animações, séries infantis e as dramatizações de *Dahmer* e *John Wayne Gacy* aparecem como gênero relacionado (somem com "Só terror").
-- A Sessão da Meia-Noite e a atualização pela internet continuam só com filmes; as séries permanecem no acervo mesmo depois de uma atualização.
-- Scripts: `fetch_series.py` (coleta), `convert_series.py` (seleção e fichas), `merge.py` (junta ao acervo), `series_page.py` (página) e `pick_series.py` (trailers).
+- A Sessão da Meia-Noite continua só com filmes.
+- **Atualizar pela internet** traz filmes e séries. Depois dos filmes, o guia consulta as séries de terror com assinatura em cada streaming; as séries novas entram pelo mesmo critério (IMDb a partir de 5,0 com mil votos, sem reality show e documentário, sem os 4 títulos excluídos na revisão), e as que já estão no guia mantêm ficha, imagens e trailer. O número de temporadas vem do JustWatch. Uma atualização gravada antes desta versão, só com filmes, continua exibindo as séries do guia até a próxima consulta.
+- Na lateral, o total de cada streaming acompanha o seletor Tudo / Filmes / Séries.
+- Scripts: `fetch_series.py` (coleta), `convert_series.py` (seleção e fichas), `merge.py` (junta ao acervo), `series_page.py` (página), `live_series.py` (atualização pela internet) e `pick_series.py` (trailers).
 
 | Streaming | Séries |
 |---|---|
