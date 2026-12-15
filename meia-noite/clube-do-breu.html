@@ -702,15 +702,18 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
 .flist .mrow.def[aria-pressed=true]:hover{background:#ffffff12}
 .mall{background:#ffffff08}
 .msec{margin-top:14px}
-.mhead{position:relative;display:flex;align-items:center;gap:4px;margin-bottom:4px}
-.mtitle{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:var(--r2);font:600 1.375rem/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);text-align:left;transition:background-color .18s,color .18s}
+.mhead{position:relative;display:flex;align-items:center;margin-bottom:4px;border-radius:var(--r2);transition:background-color .18s}
+.mhead:hover{background:#ffffff0d}
+.mtitle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 6px 8px 14px;border-radius:var(--r2);font:600 1.375rem/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);text-align:left;transition:color .18s}
 .mtitle small{margin-left:auto;font:400 .875rem/1 var(--ui);letter-spacing:0;text-transform:none;color:#a9a9ae;font-variant-numeric:tabular-nums}
-.mtitle:hover{background:#ffffff0d}
-.mtitle[aria-pressed=true]{background:var(--ink);color:#050505}
-.mtitle[aria-pressed=true] small{color:#4a4a4d}
-.msec.on .mhead:before{content:"";position:absolute;left:-10px;top:13px;width:3px;height:18px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.msec.on:not(.sel) .mhead:before{content:"";position:absolute;left:4px;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--accent);pointer-events:none}
 .mfold{flex:none;width:40px;height:44px;display:grid;place-items:center;border-radius:var(--r2);color:#bdbdc2;transition:background-color .18s,color .18s}
-.mfold:hover{background:#ffffff12;color:var(--ink)}
+.mfold:hover{background:#ffffff0d;color:var(--ink)}
+.msec.sel .mhead{background:var(--ink)}
+.msec.sel .mtitle{color:#050505}
+.msec.sel .mtitle small{color:#4a4a4d}
+.msec.sel .mfold{color:#2a2a2d}
+.msec.sel .mfold:hover{background:#0000000f;color:#050505}
 .mfold svg,.fhead svg{width:18px;height:18px;transition:transform .2s var(--ease)}
 .mfold[aria-expanded=true] svg,.fhead[aria-expanded=true] svg{transform:rotate(180deg)}
 .flist .mrow .mn{white-space:normal}
@@ -738,7 +741,6 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
  .mtitle{min-height:48px}
  .mfold{width:48px;height:48px}
  .msec{margin-top:8px}
- .msec.on .mhead:before{left:-9px;top:15px}
  .fpanel>#facets:first-child{margin-top:0}
 }
 @media (min-width:700px) and (max-width:1080px){
@@ -747,7 +749,7 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
  #facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
 }
 @media (hover:none){
- .mrow:not([aria-pressed=true]):hover,.mtitle:not([aria-pressed=true]):hover,.mfold:hover{background:none}
+ .mrow:not([aria-pressed=true]):hover,.msec:not(.sel) .mhead:hover,.mfold:hover,.msec.sel .mfold:hover{background:none}
  .flist .mrow.def[aria-pressed=true]:hover{background:none}
 }
 @media (prefers-reduced-motion:reduce){.mrow:active{transform:none}}
@@ -1469,7 +1471,7 @@ function drawMenus(f){
  let h='<button class="mrow mall rad" data-mk="" aria-pressed="'+(kind===''&&!selected.size)+'"><span class="mn">Filmes e séries</span><small>'+menuN(menuCount(f,{k:''},none))+'</small></button>';
  for(const [k,label] of [['f','Filmes'],['s','Séries']]){
   const open=menuOpen(k),active=kind===k||kind==='';
-  h+='<div class="msec'+(kind===k?' on':'')+'"><div class="mhead"><button class="mtitle" data-mk="'+k+'" aria-pressed="'+(kind===k&&!selected.size)+'" title="Todos os '+(k==='f'?'filmes':'títulos de séries')+'">'+label+'<small>'+menuN(menuCount(f,{k},none))+'</small></button>'
+  h+='<div class="msec'+(kind===k?' on':'')+(kind===k&&!selected.size?' sel':'')+'"><div class="mhead"><button class="mtitle" data-mk="'+k+'" aria-pressed="'+(kind===k&&!selected.size)+'" title="Todos os '+(k==='f'?'filmes':'títulos de séries')+'">'+label+'<small>'+menuN(menuCount(f,{k},none))+'</small></button>'
    +'<button class="mfold" data-fold="'+k+'" aria-expanded="'+open+'" aria-controls="ml'+k+'" aria-label="'+(open?'Recolher':'Mostrar')+' os streamings de '+label.toLowerCase()+'">'+ico('down')+'</button></div>'
    +'<div class="mlist" id="ml'+k+'" role="group" aria-label="Streamings de '+label.toLowerCase()+'"'+(open?'':' hidden')+'>'
    +Object.keys(P).filter(p=>src.some(r=>r.p[p]&&!r.tv===(k==='f'))).map(p=>{const n=menuCount(f,{k},new Set([p])),on=active&&selected.has(p);
@@ -1504,7 +1506,10 @@ document.addEventListener('click',e=>{
  const d=el.dataset,back=el.matches(':focus-visible')?menuKey(el):'';
  if(d.fold!==undefined){const f=menuFold();f[d.fold]=!menuOpen(d.fold);write(menuFoldKey(),f);drawMenus()}
  else if(d.ms!==undefined){const k=d.mk2;if(kind!==k&&kind!=='')selected.clear();if(selected.has(d.ms))selected.delete(d.ms);else selected.add(d.ms);if(selected.size===Object.keys(P).length)selected.clear();kind=k;write('kind',kind);render()}
- else if(d.mk!==undefined){kind=d.mk;write('kind',kind);selected.clear();render()}
+ else if(d.mk!==undefined){kind=d.mk;write('kind',kind);selected.clear();
+  /* escolher Filmes ou Séries abre a lista de streamings daquele bloco (no celular, fecha o outro) */
+  if(d.mk){const f=menuFold();f[d.mk]=true;if(!deskMenu())for(const o of ['f','s'])if(o!==d.mk)f[o]=false;write(menuFoldKey(),f)}
+  render()}
  else if(d.fv!==undefined){const s=$(d.fid),first=s.options[0].value;s.value=s.value===d.fv?first:d.fv;render()}
  if(back)document.querySelector(back)?.focus();
 });

@@ -53,7 +53,7 @@ A lateral virou um menu completo, em todas as telas. No computador (a partir de 
 
 | Bloco | Como funciona |
 |---|---|
-| Onde assistir | "Filmes e séries" no topo e dois blocos separados, **Filmes** e **Séries**, cada um com os streamings que têm títulos daquele tipo. O título do bloco mostra todos os filmes (ou todas as séries); cada streaming marca e desmarca, e dá para somar vários. Marcar um streaming no outro bloco troca o tipo e começa uma seleção nova |
+| Onde assistir | "Filmes e séries" no topo e dois blocos separados, **Filmes** e **Séries**, cada um com os streamings que têm títulos daquele tipo. O título do bloco mostra todos os filmes (ou todas as séries) e abre a lista de streamings daquele bloco; no celular, abrir um bloco fecha o outro. O cabeçalho (título, contagem e seta) é uma faixa única: fica creme quando o bloco inteiro está escolhido e ganha uma barra vermelha interna quando a escolha é de streamings dentro dele. Cada streaming marca e desmarca, e dá para somar vários. Marcar um streaming no outro bloco troca o tipo e começa uma seleção nova |
 | Menus de filtro | Subgênero, Lançamento, Chegada ao streaming, Nota mínima no IMDb, País de origem, Classificação indicativa e Duração (filmes) ou Temporadas (séries), recolhíveis; o filtro ativo aparece no título do menu quando ele está fechado |
 | Contagens | Cada opção mostra quantos títulos traria com os demais filtros já aplicados; opções sem resultado ficam esmaecidas. País mostra as regiões e os 8 países com mais títulos, com "Ver todos os países" |
 | Memória | Menus abertos e fechados ficam guardados no navegador, separadamente para computador e celular |
