@@ -2,7 +2,7 @@
 
 Guia de 571 filmes de terror nos streamings do Brasil (Netflix, Prime Video, HBO Max e Disney+).
 
-A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 1.258 filmes e 253 séries em 12 streamings; ver as seções "12 streamings", "Séries" e "Edição de 14/12/2026".
+A edição **Clube do Breu** (`clube-do-breu.html`) amplia o guia para 1.347 filmes e 430 séries em 12 streamings, com 266 títulos de true crime; ver as seções "12 streamings", "Séries", "True crime" e "Edição de 14/12/2026".
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -41,7 +41,7 @@ A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `
 | Textura | Granulação de filme sobre a página, cantos retos (2 px) |
 | Microcopy | "Escolha seu medo", "Guardados", "Guardar para a próxima noite", "Sessão da Meia-Noite", "Nada respondeu ao seu chamado. Tente outro medo." |
 
-Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude agrupa as imagens de 3 filmes por pacote (326 pacotes + `index.html` = 327 arquivos, abaixo do limite de 512).
+Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude agrupa as imagens de 4 títulos por pacote (445 pacotes + `index.html` = 446 arquivos, abaixo do limite de 512).
 
 ### Banner da home e espaço publicitário
 
@@ -76,6 +76,7 @@ O guia cobre 11 streamings com filtro, ficha e link direto, mais o Darkflix+ com
 
 - O botão **Trailer** abre o vídeo no YouTube numa aba nova, no arquivo, no link do Claude e em qualquer site.
 - 1.247 dos 1.258 filmes têm trailer. Nos filmes acrescentados ao acervo original, o trailer foi buscado no YouTube (título original, ano e duração, sem resenhas, cenas ou vídeos de fã); os 11 sem resultado confiável continuam com "Buscar trailer".
+- True crime: 166 dos 266 títulos têm trailer (busca no YouTube com revisão manual; 17 escolhas trocadas pelo trailer oficial). Os outros 100 ficam com "Buscar trailer": em 98 deles a busca não foi feita porque os créditos do Firecrawl acabaram, e 2 não tiveram resultado confiável.
 - Scripts: `pick.py` escolhe o trailer de cada busca e `trailer_ids.py` grava os IDs no HTML final.
 
 ### Séries
@@ -86,7 +87,7 @@ O Clube do Breu inclui 253 séries (173 de terror e 80 de gêneros próximos) no
 - Na ordem sugerida, as séries aparecem intercaladas aos filmes (uma a cada quatro filmes). Na capa, o selo **Série** identifica cada uma; a ficha mostra "Série de terror" e o número de temporadas no lugar da duração.
 - **Critério:** gênero terror no JustWatch Brasil, oferta por assinatura num dos 11 streamings, nota IMDb a partir de 5,0 e pelo menos mil votos. Ficam de fora reality shows e documentários, além de 4 títulos fora do gênero numa revisão manual (*Os Indomáveis*, *Lista Negra: Redenção*, *Kamen Rider Kuuga* e *Monstros: Irmãos Menendez*). Animações, séries infantis e as dramatizações de *Dahmer* e *John Wayne Gacy* aparecem como gênero relacionado (somem com "Só terror").
 - A Sessão da Meia-Noite continua só com filmes.
-- **Atualizar pela internet** traz filmes e séries, com o critério do guia para o que é novo: terror na ficha do JustWatch, IMDb a partir de 5,0 e mil votos; filmes com 60 minutos ou mais e sem documentário (sem as 11 exclusões da revisão); séries sem reality show e documentário (sem os 4 títulos excluídos). Filmes e séries que já estão no guia sempre entram e mantêm ficha, imagens e trailer; os que não aparecem na listagem de terror do JustWatch (suspenses e gêneros próximos) são conferidos um a um pelo link da ficha, em lotes de 20, e seguem enquanto tiverem assinatura; a mensagem final informa quantos títulos ficaram abaixo do critério. Na consulta de 14/12/2026, depois da nova edição: 1.258 filmes e 253 séries, todos já no guia, em 51 consultas e cerca de 17 segundos; 1.423 títulos ficaram abaixo do critério. Os 52 filmes do guia fora da listagem de terror foram conferidos pelo link e seguem com as mesmas ofertas da edição. O número de temporadas vem do JustWatch. Uma atualização gravada antes desta versão, só com filmes, continua exibindo as séries do guia até a próxima consulta.
+- **Atualizar pela internet** traz filmes e séries, com o critério do guia para o que é novo: terror na ficha do JustWatch, IMDb a partir de 5,0 e mil votos; filmes com 60 minutos ou mais e sem documentário (sem as 11 exclusões da revisão); séries sem reality show e documentário (sem os 4 títulos excluídos). Uma passagem a mais consulta o subgênero True Crime do JustWatch, com a mesma nota, os mesmos votos e a mesma duração mínima, sem reality show; o que é novo ali entra como true crime. Filmes e séries que já estão no guia sempre entram e mantêm ficha, imagens e trailer; os que não aparecem nas listagens de terror e true crime do JustWatch (suspenses e gêneros próximos) são conferidos um a um pelo link da ficha, em lotes de 20, e seguem enquanto tiverem assinatura; a mensagem final informa quantos títulos ficaram abaixo do critério. Na consulta de 14/12/2026, depois da inclusão do true crime: 1.347 filmes e 430 séries (266 de true crime), todos já no guia, em 75 consultas e cerca de 19 segundos; 1.741 títulos ficaram abaixo do critério. Os 52 filmes do guia fora das listagens foram conferidos pelo link e seguem com as mesmas ofertas da edição. O número de temporadas vem do JustWatch. Uma atualização gravada antes desta versão, só com filmes, continua exibindo as séries do guia até a próxima consulta.
 - Na lateral, o total de cada streaming acompanha o seletor Tudo / Filmes / Séries.
 - Scripts: `fetch_series.py` (coleta), `convert_series.py` (seleção e fichas), `merge.py` (junta ao acervo), `series_page.py` (página), `live_series.py` (atualização pela internet) e `pick_series.py` (trailers).
 
@@ -158,6 +159,25 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 - **Datas ausentes:** o JustWatch marca ofertas antigas com uma data genérica de julho de 2000 (Netflix, Looke, Globoplay e MUBI). Essas chegadas ficam em branco e vão para o fim da ordenação por chegada.
 - **Atualizar pela internet** traz os mesmos campos e aplica as mesmas regras. Atualizações salvas antes desta versão recebem lançamento, país e classificação do acervo.
 - Scripts: `filters/fetch_meta.py` (coleta), `filters/enrich.py` (gravação nas fichas) e `filters/date_filters.py` (página).
+
+### True crime
+
+O Clube do Breu inclui 266 títulos de true crime (89 filmes e 177 séries), com oferta por assinatura nos streamings do guia.
+
+| Item | Detalhe |
+|---|---|
+| Fonte | Subgênero True Crime do JustWatch Brasil (código `docr`), filmes e séries com assinatura nos 11 streamings |
+| Critério | IMDb a partir de 5,0 com pelo menos mil votos; filmes com 60 minutos ou mais; séries sem reality show |
+| Ficaram de fora | 277 com menos de mil votos, 34 com nota abaixo de 5,0 ou sem nota, 7 reality shows e 4 filmes curtos |
+| Por serviço | Netflix 198, HBO Max 43, Disney+ 14, Prime Video 5, Paramount+ 2, Universal+ 2, Globoplay 1 e Looke 1 |
+| Ofertas | 266 novas; o guia passa de 1.774 para 2.040 ofertas de assinatura |
+
+- **Na página:** subgênero **True crime** no filtro, atalho **True crime** na lateral, selo "True crime" ou "Série · true crime" na ficha e frase própria em "O que esperar". Os títulos aparecem em **Recém-chegados**.
+- **"Só terror":** o true crime entra como gênero relacionado, então "Só terror" o oculta. Ao escolher o subgênero ou o atalho True crime, os títulos aparecem mesmo com "Só terror" marcado. A Sessão da Meia-Noite vem com "Só terror" e só sorteia true crime (filmes) quando o subgênero é escolhido.
+- **Fichas:** pôster, imagem de cena e sinopse em português nos 266 títulos. Dez sinopses foram escritas para o guia (o JustWatch não tinha texto em português do Brasil ou trazia a descrição de outro título), e sete títulos usam o nome com que foram lançados no Brasil (*Elize Matsunaga: Era uma Vez um Crime*, *Pacto Brutal: O Assassinato de Daniella Perez*, *Isabella: O Caso Nardoni*, entre outros).
+- **Definição:** o JustWatch inclui no subgênero golpes, fraudes e grandes roubos (*O Golpista do Tinder*, *Bad Vegan*, *Diamantes Roubados*), seitas e escândalos, além dos crimes violentos, e algumas dramatizações marcadas como documentário (*Happy Face*).
+- **Atualizar pela internet** consulta o subgênero True Crime em todos os serviços (ver "Séries").
+- Scripts: `truecrime/fetch_tc.py` (coleta), `truecrime/build_tc.py` (critério, fichas e títulos em português) e `truecrime/tc_page.py` (página, textos e atualização pela internet).
 
 ### Edição de 14/12/2026
 
