@@ -677,7 +677,7 @@ dialog{background:var(--panel);border-color:#2a2a30}
 <div class="sheet"><div class="kicker">12 streamings · Brasil</div><h2 id="ct">Catálogos de terror</h2>
 <p>Abra a seção de terror de cada streaming para conferir outros filmes e estreias. O Prime Video também exibe aluguéis e canais pagos nessa seção. Telecine, MGM+ e Universal+ abrem pelos canais do Prime Video. O Darkflix+ não publica catálogo aberto nem aparece no JustWatch Brasil, por isso fica fora dos filtros: use o link para ver os filmes no site do serviço.</p><div id="platformLinks" class="streamLinks"></div>
 <h3>Atualizar pela internet</h3>
-<p>Consulte os filmes e as séries que o JustWatch Brasil classifica como terror nos 11 streamings com catálogo público. Títulos novos entram pelo critério do guia: terror na ficha do JustWatch, nota IMDb a partir de 5,0 com mil votos, filmes com 60 minutos ou mais, sem documentário nem reality show. O que já está no guia permanece. O guia tenta consultar as páginas disponíveis de cada serviço e preserva seus favoritos. Essa opção depende do acesso ao JustWatch.</p>
+<p>Consulte os filmes e as séries que o JustWatch Brasil classifica como terror nos 11 streamings com catálogo público. Títulos novos entram pelo critério do guia: terror na ficha do JustWatch, nota IMDb a partir de 5,0 com mil votos, filmes com 60 minutos ou mais, sem documentário nem reality show. O que já está no guia permanece enquanto tiver assinatura: os títulos fora da listagem de terror são conferidos um a um. O guia tenta consultar as páginas disponíveis de cada serviço e preserva seus favoritos. Essa opção depende do acesso ao JustWatch.</p>
 <div class="actions"><button class="action red" id="fetch" data-a="sync"><svg aria-hidden="true"><use href="#refresh"/></svg>Atualizar agora</button><button class="action" data-a="cancel" id="cancel" hidden>Cancelar</button><button class="action" id="switch" data-a="switch" hidden></button></div>
 <div id="status" role="status" hidden></div>
 <p class="note">Os filtros, as sinopses, as notas, os pôsteres e as imagens de cena desta edição funcionam sem conexão: as imagens ficam na pasta img, ao lado deste arquivo. Trailers e serviços de streaming precisam de internet. A consulta depende de acesso ao JustWatch pelo navegador e pode ser bloqueada ao abrir um arquivo local. Nesse caso, use os atalhos acima. Títulos acrescentados pela consulta recebem subgêneros estimados pela sinopse e podem ter dados incompletos.</p>
@@ -928,6 +928,7 @@ const pkgQuery='query Services {packages(country:BR,platform:WEB,includeAddons:t
 function movieQuery(rich){return 'query Movies($f:TitleFilter!, $of:OfferFilter!, $off:Int!){popularTitles(country:BR,first:100,offset:$off,filter:$f){totalCount pageInfo{hasNextPage} edges{node{... on Movie{id content(country:BR,language:"pt-BR"){title originalReleaseYear runtime fullPath shortDescription scoring{imdbScore imdbVotes tmdbPopularity} originalReleaseDate productionCountries ageCertification externalIds{imdbId} posterUrl(format:JPG) genres{shortName} '+(rich?'clips{provider externalId}':'')+'} offers(country:BR,platform:WEB,filter:$of){monetizationType standardWebURL dateCreated availableFromTime package{shortName}}}}}}}'}
 function showQuery(rich){return 'query Shows($f:TitleFilter!, $of:OfferFilter!, $off:Int!){popularTitles(country:BR,first:100,offset:$off,filter:$f){totalCount pageInfo{hasNextPage} edges{node{... on Show{id totalSeasonCount content(country:BR,language:"pt-BR"){title originalReleaseYear fullPath shortDescription scoring{imdbScore imdbVotes tmdbPopularity} originalReleaseDate productionCountries ageCertification externalIds{imdbId} posterUrl(format:JPG) genres{shortName} '+(rich?'clips{provider externalId}':'')+'} offers(country:BR,platform:WEB,filter:$of){monetizationType standardWebURL dateCreated availableFromTime package{shortName}}}}}}}'}
 const showOut=new Set(["tt10554898", "tt5592230", "tt0188340", "tt13207736"]),showRel=new Set(["tt13210788", "tt31314754"]);
+function guideQuery(rows){return 'query{'+rows.map((r,n)=>'a'+n+':urlV2(fullPath:'+JSON.stringify(r.j.slice(JW.length))+'){node{... on '+(r.tv?'Show{id totalSeasonCount ':'Movie{id ')+'content(country:BR,language:"pt-BR"){title originalReleaseYear '+(r.tv?'':'runtime ')+'fullPath shortDescription scoring{imdbScore imdbVotes tmdbPopularity} originalReleaseDate productionCountries ageCertification externalIds{imdbId} posterUrl(format:JPG) genres{shortName}} offers(country:BR,platform:WEB){monetizationType standardWebURL dateCreated availableFromTime package{shortName}}}}}').join(' ')+'}'}
 function keepShow(node){const c=node?.content,sc=c?.scoring||{},gs=(c?.genres||[]).map(g=>g.shortName),id=c?.externalIds?.imdbId;if(!c||showOut.has(id)||gs.includes('rly')||gs.includes('doc'))return false;const old=byId.get(id)||byLink.get(JW+c.fullPath);return !!old?.tv||(gs.includes('hrr')&&Number(sc.imdbScore)>=5&&Number(sc.imdbVotes)>=1000)}
 const filmOut=new Set(["tt2094766", "tt0303668", "tt1667354", "tt0841150", "tt10508258", "tt8948132", "tt1618434", "tt5826432", "tt1386691", "tt27028399", "tt2210781"]);
 function keepFilm(node){const c=node?.content,sc=c?.scoring||{},gs=(c?.genres||[]).map(g=>g.shortName),id=c?.externalIds?.imdbId;if(!c)return false;const old=byId.get(id)||byLink.get(JW+c.fullPath);if(old&&!old.tv)return true;return !filmOut.has(id)&&gs.includes('hrr')&&!gs.includes('doc')&&Number(sc.imdbScore)>=5&&Number(sc.imdbVotes)>=1000&&Number(c.runtime)>=60}
@@ -938,7 +939,7 @@ async function getData(query,variables,controller){
  if(response.status===400)throw Error('fields');
  if(!response.ok)throw Error('http');
  const reply=await response.json();
- if(!reply.data||(!reply.data.popularTitles&&!reply.data.packages))throw Error('fields');
+ if(!reply.data||(!reply.data.popularTitles&&!reply.data.packages&&!('a0' in reply.data)))throw Error('fields');
  return reply.data
  }finally{clearTimeout(timer)}
 }
@@ -996,7 +997,7 @@ async function sync(){
  setStatus('Conferindo os serviços no JustWatch Brasil…');
  const pkgs=packages((await getData(pkgQuery,{},ctrl)).packages),found=[...new Set(Object.values(pkgs))];
  if(!['p','n','h','d'].every(k=>found.includes(k)))throw Error('services');
- let rich=true,skipped=0,partial=false;const below=new Set();
+ let rich=true,skipped=0,partial=false,kept=0,gone=0,unchecked=0;const below=new Set();
  for(const tv of [false,true])for(const key of found){
  let off=0;
  const service=P[key];
@@ -1013,9 +1014,15 @@ async function sync(){
  if(ctrl.signal.aborted)throw Error('stop')
  }
  }
+ const guide=base.filter(r=>!fresh.has(r.id)&&String(r.j||'').startsWith(JW+'/br/')),look=guide.slice(0,300);unchecked=guide.length-look.length;
+ for(let i=0;i<look.length;i+=20){
+ const chunk=look.slice(i,i+20);setStatus('Conferindo títulos do guia fora da listagem de terror · '+Math.min(i+20,look.length)+' de '+look.length+'…');
+ let data;try{data=await getData(guideQuery(chunk),{},ctrl)}catch(e){if(ctrl.signal.aborted)throw e;unchecked+=chunk.length;continue}
+ chunk.forEach((x,n)=>{const node=data['a'+n]?.node;if(!node?.content){unchecked++;return}const r=convert(node,pkgs,date);if(r&&!fresh.has(r.id)){fresh.set(r.id,r);kept++}else if(!r)gone++})
+ }
  if(!fresh.size||!found.every(k=>Array.from(fresh.values()).some(r=>r.p[k])))throw Error('incomplete');
  const rows=[...fresh.values()];online={date,rows,partial:partial||skipped>0};const cache=write('online',online);activate(true);persist();
- setStatus((partial?'A fonte limitou a paginação. Consulta parcial em ':'Consulta concluída em ')+date+' · '+rows.filter(r=>!r.tv).length.toLocaleString('pt-BR')+' filmes e '+rows.filter(r=>r.tv).length+' séries com oferta de assinatura.'+(below.size?' '+below.size.toLocaleString('pt-BR')+' títulos abaixo do critério do guia ficaram de fora.':'')+(skipped?' '+skipped+' registros sem oferta identificada foram omitidos.':'')+(cache?'':' O navegador não conseguiu gravar a atualização. Ela vale para esta sessão.'));
+ setStatus((partial?'A fonte limitou a paginação. Consulta parcial em ':'Consulta concluída em ')+date+' · '+rows.filter(r=>!r.tv).length.toLocaleString('pt-BR')+' filmes e '+rows.filter(r=>r.tv).length+' séries com oferta de assinatura.'+(below.size?' '+below.size.toLocaleString('pt-BR')+' títulos abaixo do critério do guia ficaram de fora.':'')+(kept?' '+kept.toLocaleString('pt-BR')+(kept===1?' título do guia fora da listagem de terror foi conferido pelo link e segue':' títulos do guia fora da listagem de terror foram conferidos pelo link e seguem')+' com assinatura.':'')+(gone?' '+gone+(gone===1?' título do guia está':' títulos do guia estão')+' sem assinatura nos streamings do guia.':'')+(unchecked?' '+unchecked+(unchecked===1?' título do guia não pôde ser conferido.':' títulos do guia não puderam ser conferidos.'):'')+(skipped?' '+skipped+' registros sem oferta identificada foram omitidos.':'')+(cache?'':' O navegador não conseguiu gravar a atualização. Ela vale para esta sessão.'));
  }catch(e){
  setStatus((ctrl.signal.aborted&&ctrl.signal.reason==='cancel'?'Consulta cancelada.':'Não foi possível concluir a consulta ao JustWatch. Use as seções de terror acima para conferir o catálogo dos serviços.')+' A lista em exibição foi mantida.');
  }finally{request=null;$('cancel').hidden=true;$('fetch').disabled=$('switch').disabled=false}
