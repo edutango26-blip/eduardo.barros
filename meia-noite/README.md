@@ -38,8 +38,12 @@ A exportação de CSV no artefato usa o salvamento do visualizador (capacidade `
 | Paleta | Preto #050505, superfícies #0B0B0D / #19191D, vermelho sangue #990F1C nos botões, vermelho #E32636 em linhas e brilho, #F24B57 em textos pequenos, off-white #EAE7E1 |
 | Tipografia | Antonio (títulos em caixa alta), Manrope (interface e leitura), Cormorant Garamond itálico (frases editoriais); fontes embutidas, licença SIL OFL |
 | Destaque | Fresta de luz vermelha no lugar da lua, imagem de cena dessaturada com banho vermelho, frase rotativa ("Você tem certeza de que quer assistir?") |
-| Textura | Granulação de filme sobre a página, cantos retos (2 px) |
+| Textura | Granulação de filme sobre a página |
+| Forma | Cantos arredondados em escala: 8 px em selos e miniaturas, 12 px em botões, campos e linhas de lista, 14–16 px em capas e imagens de cena, 20–24 px em painéis, banner e janelas; chips, busca e seletores de Tudo/Filmes/Séries e de visualização em formato de pílula |
+| Interação | Caixa de seleção em cada streaming de "Onde assistir" (deixa claro que dá para marcar vários), capa que sobe ao passar o mouse, botão de guardar redondo, retorno ao toque nos botões, janelas que entram com movimento curto, bordas mais leves; movimentos desligados para quem pede menos animação |
 | Microcopy | "Escolha seu medo", "Guardados", "Guardar para a próxima noite", "Sessão da Meia-Noite", "Nada respondeu ao seu chamado. Tente outro medo." |
+
+A forma e a interação entram na última etapa do build (`ux/ux_refine.py`), por cima da identidade, sem mudar cores, fontes ou textos.
 
 Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de CSV da versão anterior: quem já usava o guia mantém a lista. A versão publicada no Claude agrupa as imagens de 4 títulos por pacote (445 pacotes + `index.html` = 446 arquivos, abaixo do limite de 512).
 
