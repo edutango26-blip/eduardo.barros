@@ -678,6 +678,62 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
  #cards .card:hover>.poster,#cards .card:hover>.save,.action:active,.tool:active,.pill:active,.circle:active,#mode button:active,.kinds button:active,.suggestions button:active{transform:none}
 }
 </style>
+<style id="side-menu">
+/* ===== Menu lateral: Filmes e Séries + menus de filtro ===== */
+#svcMenu,#facets{display:none}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:8px 12px;border-radius:var(--r2);font-size:.9375rem;font-weight:700;line-height:1.25;color:#e9e9ec;text-align:left;transition:background-color .18s,color .18s,transform .14s var(--ease)}
+.mrow:hover{background:#ffffff12}
+.mrow:active{transform:scale(.98)}
+.mrow .mn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow small{margin-left:auto;padding-left:8px;font-size:.875rem;font-weight:400;color:#a9a9ae;font-variant-numeric:tabular-nums}
+.mrow[aria-pressed=true]{background:var(--ink);color:#050505;box-shadow:0 4px 14px -6px #000000}
+.mrow[aria-pressed=true] small{color:#4a4a4d}
+.mrow:disabled{opacity:.36;cursor:default;transform:none}
+.mrow:disabled:hover{background:none}
+.mrow.chk:before,.mrow.rad:before{content:"";flex:none;width:18px;height:18px;border:1.5px solid #6a6a70;background:center/13px no-repeat;transition:background-color .18s,border-color .18s}
+.mrow.chk:before{border-radius:6px}
+.mrow.chk[aria-pressed=true]:before{border-color:#050505;background-color:#050505;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eae7e1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.mrow.rad:before{width:16px;height:16px;border-radius:50%}
+.mrow.rad[aria-pressed=true]:before{border-color:#050505;background:radial-gradient(circle,#050505 0 3.5px,transparent 4px)}
+.flist .mrow[aria-pressed=true]{background:#2a0b10;box-shadow:inset 0 0 0 1px var(--blood);color:var(--ink)}
+.flist .mrow[aria-pressed=true] small{color:#c9c9cc}
+.flist .mrow.rad[aria-pressed=true]:before{border-color:var(--signal);background:radial-gradient(circle,var(--signal) 0 3.5px,transparent 4px)}
+.flist .mrow.def[aria-pressed=true]{background:none;box-shadow:none}
+.flist .mrow.def[aria-pressed=true]:hover{background:#ffffff12}
+.mall{background:#ffffff08}
+.msec{margin-top:14px}
+.mhead{position:relative;display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.mtitle{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:var(--r2);font:600 1.375rem/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);text-align:left;transition:background-color .18s,color .18s}
+.mtitle small{margin-left:auto;font:400 .875rem/1 var(--ui);letter-spacing:0;text-transform:none;color:#a9a9ae;font-variant-numeric:tabular-nums}
+.mtitle:hover{background:#ffffff0d}
+.mtitle[aria-pressed=true]{background:var(--ink);color:#050505}
+.mtitle[aria-pressed=true] small{color:#4a4a4d}
+.msec.on .mhead:before{content:"";position:absolute;left:-10px;top:13px;width:3px;height:18px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.mfold{flex:none;width:40px;height:44px;display:grid;place-items:center;border-radius:var(--r2);color:#bdbdc2;transition:background-color .18s,color .18s}
+.mfold:hover{background:#ffffff12;color:var(--ink)}
+.mfold svg,.fhead svg{width:18px;height:18px;transition:transform .2s var(--ease)}
+.mfold[aria-expanded=true] svg,.fhead[aria-expanded=true] svg{transform:rotate(180deg)}
+.flist .mrow .mn{white-space:normal}
+.mlist{display:grid;gap:2px}
+.mlist[hidden]{display:none}
+.fsec{border-bottom:1px solid var(--line)}
+.fhead{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 4px;font-size:.9375rem;font-weight:700;color:#d4d4d7;text-align:left;transition:color .18s}
+.fhead:hover{color:#ffffff}
+.fhead>span{flex:1;min-width:0}
+.fhead em{flex:none;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 10px;border-radius:var(--rp);background:#2a0b10;box-shadow:inset 0 0 0 1px #990f1c;color:var(--ink);font-style:normal;font-size:.8125rem;font-weight:700}
+.flist{display:grid;gap:2px;padding:0 0 14px}
+.flist[hidden]{display:none}
+.fmore{justify-self:start;min-height:36px;margin:4px 0 0 8px;padding:4px 8px;border-radius:var(--r1);font-size:.875rem;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fmore:hover{color:var(--signal)}
+@media (min-width:1081px){
+ .filters{overscroll-behavior:contain}
+ .filters .kinds,#services{display:none}
+ #svcMenu{display:grid;gap:4px}
+ .filterGrid{display:none}
+ #facets{display:block;margin-top:20px;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.mrow:active{transform:none}}
+</style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -716,9 +772,11 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
 <div class="kinds" role="group" aria-label="Filmes ou séries"><button type="button" data-kind="" aria-pressed="true">Tudo</button><button type="button" data-kind="f" aria-pressed="false">Filmes</button><button type="button" data-kind="s" aria-pressed="false">Séries</button></div>
 <h3 class="svcTitle">Onde assistir</h3>
 <div id="services" class="platforms" aria-label="Streamings" role="group"></div>
+<nav id="svcMenu" class="smenu" aria-label="Onde assistir: filmes e séries"></nav>
 <button class="tool" id="filterToggle" data-a="filters" aria-expanded="false" aria-controls="fpanel"><span class="row"><svg aria-hidden="true"><use href="#sliders"/></svg>Filtros</span><span id="fcount" class="count" hidden></span></button>
 <div class="fpanel" id="fpanel">
 <div class="fgroup"><h3>Atalhos</h3><div class="quick"><button id="hot" data-a="hot" class="tool" title="Psicológico ou found footage, com nota IMDb a partir de 7"><svg aria-hidden="true"><use href="#star"/></svg>Para você · 7+</button><button class="tool" data-quick="p"><svg aria-hidden="true"><use href="#view"/></svg>Psicológico</button><button class="tool" data-quick="f"><svg aria-hidden="true"><use href="#cam"/></svg>Found footage</button><button class="tool" data-quick="7"><svg aria-hidden="true"><use href="#star"/></svg>IMDb 7+</button><button class="tool" data-fx="arr30" aria-pressed="false" title="Ofertas por assinatura registradas nos 30 dias anteriores à data da edição"><svg aria-hidden="true"><use href="#refresh"/></svg>Chegaram em 30 dias</button><button class="tool" data-fx="fresh" aria-pressed="false" title="Lançados nos últimos 12 meses, do mais recente ao mais antigo"><svg aria-hidden="true"><use href="#ticket"/></svg>Lançamentos recentes</button><button class="tool" data-fx="gems" aria-pressed="false" title="IMDb 7+ com menos de 25 mil votos"><svg aria-hidden="true"><use href="#moon"/></svg>Joias escondidas</button><button class="tool" data-fx="asia" aria-pressed="false" title="Produções do Japão, Coreia do Sul, Tailândia, Indonésia, Índia e outros países asiáticos"><svg aria-hidden="true"><use href="#view"/></svg>Terror asiático</button><button class="tool" data-quick="x" title="Documentários e séries sobre crimes reais"><svg aria-hidden="true"><use href="#book"/></svg>True crime</button></div></div>
+<div id="facets" class="facets" aria-label="Menus de filtro"></div>
 <div class="fgroup filterGrid">
 <div><label for="genre">Subgênero</label><span class="select"><select id="genre"><option value="">Todos os subgêneros</option><option value="pf">Psicológico ou found footage</option></select></span></div>
 <div><label for="min">Nota mínima no IMDb</label><span class="select"><select id="min"><option value="0">Qualquer nota</option><option value="8">8,0 ou mais</option><option value="7.5">7,5 ou mais</option><option value="7">7,0 ou mais</option><option value="6.5">6,5 ou mais</option><option value="6">6,0 ou mais</option><option value="5">5,0 ou mais</option></select></span></div>
@@ -1014,7 +1072,7 @@ function render(restart=true){
  $('lucky').disabled=$('bulk').disabled=!n;$('export').hidden=!saved.size;
  $('cards').innerHTML=matches.slice(0,limit).map(card).join('')||'<div class="empty"><strong>'+(source.length?'Nada respondeu ao seu chamado':view==='saved'?'Nada guardado ainda':'Nenhum título marcado como visto')+'</strong><span>'+(source.length?'Tente outro medo: mude a nota, o streaming ou os filtros.':view==='saved'?'Use o marcador no canto da capa para guardar um título para a próxima noite.':'Abra uma ficha e toque em “Já vi”.')+'</span><button class="action" '+(source.length?'data-a="clear">Limpar filtros':'data-view="all">Explorar o acervo')+'</button></div>';
  $('more').hidden=limit>=n;$('more').innerHTML='Mostrar mais '+Math.max(0,Math.min(30,n-limit))+ico('down');
- newShelf(f);followFilters(f);
+ newShelf(f);followFilters(f);drawMenus(f);
 }
 function details(id){
  const r=lookup.get(id);if(!r)return;const changed=openId!==id;openId=id;
@@ -1374,6 +1432,64 @@ function boot(){
   try{navigator.clipboard.writeText(txt).then(done,manual)}catch{manual()}});
  index();render()
 }
+
+/* ===== Menu lateral (desktop): Filmes e Séries + menus de filtro ===== */
+function deskMenu(){return matchMedia('(min-width:1081px)').matches}
+function menuFold(){return drawMenus.fold||(drawMenus.fold=read('fold',{}))}
+function menuOpen(k){const f=menuFold();return k in f?!!f[k]:['f','s','g'].includes(k)}
+function menuN(n){return n.toLocaleString('pt-BR')}
+function menuCount(f,over,plats){
+ const g={...f,sort:'',...over};
+ g.m=g.k==='s'?'':$('minutes').value;g.ss=g.k==='s'?$('seasons').value:'';
+ return filterRows(current(),g,plats||selected,seen).length;
+}
+const MENU_FACETS=[['g','genre','Subgênero',0],['y','year','Lançamento',0],['arr','arrive','Chegada ao streaming',1],['min','min','Nota mínima no IMDb',1],['c','country','País de origem',0],['a','age','Classificação indicativa',0],['m','minutes','Duração',0],['ss','seasons','Temporadas',0]];
+function drawMenus(f){
+ if(!deskMenu())return;
+ f=f||options();
+ const none=new Set(),src=current();
+ let h='<button class="mrow mall rad" data-mk="" aria-pressed="'+(kind===''&&!selected.size)+'"><span class="mn">Filmes e séries</span><small>'+menuN(menuCount(f,{k:''},none))+'</small></button>';
+ for(const [k,label] of [['f','Filmes'],['s','Séries']]){
+  const open=menuOpen(k),active=kind===k||kind==='';
+  h+='<div class="msec'+(kind===k?' on':'')+'"><div class="mhead"><button class="mtitle" data-mk="'+k+'" aria-pressed="'+(kind===k&&!selected.size)+'" title="Todos os '+(k==='f'?'filmes':'títulos de séries')+'">'+label+'<small>'+menuN(menuCount(f,{k},none))+'</small></button>'
+   +'<button class="mfold" data-fold="'+k+'" aria-expanded="'+open+'" aria-controls="ml'+k+'" aria-label="'+(open?'Recolher':'Mostrar')+' os streamings de '+label.toLowerCase()+'">'+ico('down')+'</button></div>'
+   +'<div class="mlist" id="ml'+k+'" role="group" aria-label="Streamings de '+label.toLowerCase()+'"'+(open?'':' hidden')+'>'
+   +Object.keys(P).filter(p=>src.some(r=>r.p[p]&&!r.tv===(k==='f'))).map(p=>{const n=menuCount(f,{k},new Set([p])),on=active&&selected.has(p);
+     return '<button class="mrow chk" data-ms="'+p+'" data-mk2="'+k+'" aria-pressed="'+on+'"'+(n||on?'':' disabled')+'><span class="mn">'+P[p]+'</span><small>'+menuN(n)+'</small></button>'}).join('')
+   +'</div></div>';
+ }
+ $('svcMenu').innerHTML=h;
+ $('facets').innerHTML=MENU_FACETS.filter(([k])=>k==='m'?kind!=='s':k==='ss'?kind==='s':true).map(([k,id,label,num])=>{
+  const s=$(id),open=menuOpen(k),first=s.options[0].value;
+  let opts=[...s.options].filter(o=>o.value!=='pf').map(o=>({v:o.value,t:o.text,n:menuCount(f,{[k]:num?+o.value:o.value}),region:o.parentElement.tagName==='OPTGROUP'&&o.parentElement.label==='Regiões'}));
+  let more='';
+  if(k==='c'){
+   const head=opts.filter(o=>o.v===first||o.region),rest=opts.filter(o=>o.v!==first&&!o.region&&(o.n||o.v===s.value)).sort((a,b)=>b.n-a.n||a.t.localeCompare(b.t,'pt-BR'));
+   const all=menuOpen('cAll'),shown=all?rest:rest.slice(0,8);
+   if(!all&&s.value&&!shown.some(o=>o.v===s.value))shown.push(...rest.filter(o=>o.v===s.value));
+   opts=head.concat(shown);
+   if(rest.length>8)more='<button class="fmore" data-fold="cAll" aria-expanded="'+all+'">'+(all?'Mostrar menos países':'Ver todos os países ('+rest.length+')')+'</button>';
+  }
+  const cur=s.value!==first?s.options[s.selectedIndex].text:'';
+  return '<div class="fsec"><button class="fhead" data-fold="'+k+'" aria-expanded="'+open+'" aria-controls="fl'+k+'"><span>'+label+'</span>'+(cur?'<em>'+esc(cur)+'</em>':'')+ico('down')+'</button>'
+   +'<div class="flist" id="fl'+k+'" role="group" aria-label="'+label+'"'+(open?'':' hidden')+'>'
+   +opts.map(o=>{const on=s.value===o.v,def=o.v===first;return '<button class="mrow rad'+(def?' def':'')+'" data-fid="'+id+'" data-fv="'+esc(o.v)+'" aria-pressed="'+on+'"'+(o.n||on||def?'':' disabled')+(def?' aria-label="'+esc(o.t)+'"':'')+'><span class="mn">'+(def?'Todos':esc(o.t))+'</span><small>'+menuN(o.n)+'</small></button>'}).join('')
+   +more+'</div></div>';
+ }).join('');
+}
+function menuKey(el){const d=el.dataset,q=(a,v)=>'['+a+'="'+CSS.escape(v)+'"]';
+ return d.ms!==undefined?q('data-ms',d.ms)+q('data-mk2',d.mk2):d.mk!==undefined?'#svcMenu '+q('data-mk',d.mk):d.fold!==undefined?q('data-fold',d.fold):q('data-fid',d.fid)+q('data-fv',d.fv)}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('#svcMenu button,#facets button');if(!el||el.disabled)return;
+ const d=el.dataset,back=el.matches(':focus-visible')?menuKey(el):'';
+ if(d.fold!==undefined){const f=menuFold();f[d.fold]=!menuOpen(d.fold);write('fold',f);drawMenus()}
+ else if(d.ms!==undefined){const k=d.mk2;if(kind!==k&&kind!=='')selected.clear();if(selected.has(d.ms))selected.delete(d.ms);else selected.add(d.ms);if(selected.size===Object.keys(P).length)selected.clear();kind=k;write('kind',kind);render()}
+ else if(d.mk!==undefined){kind=d.mk;write('kind',kind);selected.clear();render()}
+ else if(d.fv!==undefined){const s=$(d.fid),first=s.options[0].value;s.value=s.value===d.fv?first:d.fv;render()}
+ if(back)document.querySelector(back)?.focus();
+});
+matchMedia('(min-width:1081px)').addEventListener('change',()=>drawMenus());
+
 boot();
 </script>
 <!-- Copyright © 2010 by Dharma Type.
