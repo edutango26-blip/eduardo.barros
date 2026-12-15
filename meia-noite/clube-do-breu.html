@@ -725,12 +725,30 @@ dialog{border-radius:var(--r4);border-color:#ffffff1f;box-shadow:0 30px 120px #0
 .flist[hidden]{display:none}
 .fmore{justify-self:start;min-height:36px;margin:4px 0 0 8px;padding:4px 8px;border-radius:var(--r1);font-size:.875rem;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .fmore:hover{color:var(--signal)}
-@media (min-width:1081px){
- .filters{overscroll-behavior:contain}
- .filters .kinds,#services{display:none}
- #svcMenu{display:grid;gap:4px}
- .filterGrid{display:none}
- #facets{display:block;margin-top:20px;border-top:1px solid var(--line)}
+#filters .kinds,#services,.filterGrid{display:none}
+#svcMenu{display:grid;gap:4px}
+#facets{display:block;margin-top:20px;border-top:1px solid var(--line)}
+.msum{margin:-2px 0 4px 12px;font-size:.875rem;line-height:1.4;color:var(--text)}
+.msum b{color:var(--signal);font-weight:700}
+@media (min-width:1081px){.filters{overscroll-behavior:contain}}
+@media (max-width:1080px){
+ .filters{background:none;border:0}
+ .svcTitle{display:block;margin:4px 0 8px}
+ .mrow{min-height:44px}
+ .mtitle{min-height:48px}
+ .mfold{width:48px;height:48px}
+ .msec{margin-top:8px}
+ .msec.on .mhead:before{left:-9px;top:15px}
+ .fpanel>#facets:first-child{margin-top:0}
+}
+@media (min-width:700px) and (max-width:1080px){
+ #svcMenu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+ #svcMenu .mall{grid-column:1/-1}
+ #facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+}
+@media (hover:none){
+ .mrow:not([aria-pressed=true]):hover,.mtitle:not([aria-pressed=true]):hover,.mfold:hover{background:none}
+ .flist .mrow.def[aria-pressed=true]:hover{background:none}
 }
 @media (prefers-reduced-motion:reduce){.mrow:active{transform:none}}
 </style>
@@ -1435,8 +1453,9 @@ function boot(){
 
 /* ===== Menu lateral (desktop): Filmes e Séries + menus de filtro ===== */
 function deskMenu(){return matchMedia('(min-width:1081px)').matches}
-function menuFold(){return drawMenus.fold||(drawMenus.fold=read('fold',{}))}
-function menuOpen(k){const f=menuFold();return k in f?!!f[k]:['f','s','g'].includes(k)}
+function menuFoldKey(){return deskMenu()?'fold':'foldm'}
+function menuFold(){const k=menuFoldKey();drawMenus.folds=drawMenus.folds||{};return drawMenus.folds[k]||(drawMenus.folds[k]=read(k,{}))}
+function menuOpen(k){const f=menuFold();return k in f?!!f[k]:deskMenu()&&['f','s','g'].includes(k)}
 function menuN(n){return n.toLocaleString('pt-BR')}
 function menuCount(f,over,plats){
  const g={...f,sort:'',...over};
@@ -1445,7 +1464,6 @@ function menuCount(f,over,plats){
 }
 const MENU_FACETS=[['g','genre','Subgênero',0],['y','year','Lançamento',0],['arr','arrive','Chegada ao streaming',1],['min','min','Nota mínima no IMDb',1],['c','country','País de origem',0],['a','age','Classificação indicativa',0],['m','minutes','Duração',0],['ss','seasons','Temporadas',0]];
 function drawMenus(f){
- if(!deskMenu())return;
  f=f||options();
  const none=new Set(),src=current();
  let h='<button class="mrow mall rad" data-mk="" aria-pressed="'+(kind===''&&!selected.size)+'"><span class="mn">Filmes e séries</span><small>'+menuN(menuCount(f,{k:''},none))+'</small></button>';
@@ -1456,9 +1474,10 @@ function drawMenus(f){
    +'<div class="mlist" id="ml'+k+'" role="group" aria-label="Streamings de '+label.toLowerCase()+'"'+(open?'':' hidden')+'>'
    +Object.keys(P).filter(p=>src.some(r=>r.p[p]&&!r.tv===(k==='f'))).map(p=>{const n=menuCount(f,{k},new Set([p])),on=active&&selected.has(p);
      return '<button class="mrow chk" data-ms="'+p+'" data-mk2="'+k+'" aria-pressed="'+on+'"'+(n||on?'':' disabled')+'><span class="mn">'+P[p]+'</span><small>'+menuN(n)+'</small></button>'}).join('')
-   +'</div></div>';
+   +'</div>'+(!open&&active&&selected.size?'<p class="msum"><b>'+selected.size+(selected.size===1?' streaming':' streamings')+'</b> · '+esc([...selected].map(p=>P[p]).join(', '))+'</p>':'')+'</div>';
  }
  $('svcMenu').innerHTML=h;
+ if(!deskMenu()&&!$('filters').classList.contains('open'))return;
  $('facets').innerHTML=MENU_FACETS.filter(([k])=>k==='m'?kind!=='s':k==='ss'?kind==='s':true).map(([k,id,label,num])=>{
   const s=$(id),open=menuOpen(k),first=s.options[0].value;
   let opts=[...s.options].filter(o=>o.value!=='pf').map(o=>({v:o.value,t:o.text,n:menuCount(f,{[k]:num?+o.value:o.value}),region:o.parentElement.tagName==='OPTGROUP'&&o.parentElement.label==='Regiões'}));
@@ -1480,9 +1499,10 @@ function drawMenus(f){
 function menuKey(el){const d=el.dataset,q=(a,v)=>'['+a+'="'+CSS.escape(v)+'"]';
  return d.ms!==undefined?q('data-ms',d.ms)+q('data-mk2',d.mk2):d.mk!==undefined?'#svcMenu '+q('data-mk',d.mk):d.fold!==undefined?q('data-fold',d.fold):q('data-fid',d.fid)+q('data-fv',d.fv)}
 document.addEventListener('click',e=>{
+ if(e.target.closest('#filterToggle'))setTimeout(()=>drawMenus(),0);
  const el=e.target.closest('#svcMenu button,#facets button');if(!el||el.disabled)return;
  const d=el.dataset,back=el.matches(':focus-visible')?menuKey(el):'';
- if(d.fold!==undefined){const f=menuFold();f[d.fold]=!menuOpen(d.fold);write('fold',f);drawMenus()}
+ if(d.fold!==undefined){const f=menuFold();f[d.fold]=!menuOpen(d.fold);write(menuFoldKey(),f);drawMenus()}
  else if(d.ms!==undefined){const k=d.mk2;if(kind!==k&&kind!=='')selected.clear();if(selected.has(d.ms))selected.delete(d.ms);else selected.add(d.ms);if(selected.size===Object.keys(P).length)selected.clear();kind=k;write('kind',kind);render()}
  else if(d.mk!==undefined){kind=d.mk;write('kind',kind);selected.clear();render()}
  else if(d.fv!==undefined){const s=$(d.fid),first=s.options[0].value;s.value=s.value===d.fv?first:d.fv;render()}

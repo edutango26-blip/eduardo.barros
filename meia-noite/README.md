@@ -49,16 +49,16 @@ Os favoritos e vistos usam a mesma chave de armazenamento e as mesmas colunas de
 
 ### Menu lateral
 
-No computador (a partir de 1.081 px), a lateral virou um menu completo. No celular, segue o seletor Tudo/Filmes/Séries com os streamings em faixa e os filtros no botão "Filtros".
+A lateral virou um menu completo, em todas as telas. No computador (a partir de 1.081 px) ele fica fixo ao lado dos resultados, com Filmes, Séries e Subgênero abertos. No celular, "Onde assistir" aparece acima dos resultados com os blocos Filmes e Séries recolhidos (o bloco fechado mostra os streamings marcados) e os menus de filtro ficam no botão "Filtros". No tablet (700 a 1.080 px), Filmes e Séries ficam lado a lado e os menus de filtro em duas colunas.
 
 | Bloco | Como funciona |
 |---|---|
 | Onde assistir | "Filmes e séries" no topo e dois blocos separados, **Filmes** e **Séries**, cada um com os streamings que têm títulos daquele tipo. O título do bloco mostra todos os filmes (ou todas as séries); cada streaming marca e desmarca, e dá para somar vários. Marcar um streaming no outro bloco troca o tipo e começa uma seleção nova |
 | Menus de filtro | Subgênero, Lançamento, Chegada ao streaming, Nota mínima no IMDb, País de origem, Classificação indicativa e Duração (filmes) ou Temporadas (séries), recolhíveis; o filtro ativo aparece no título do menu quando ele está fechado |
 | Contagens | Cada opção mostra quantos títulos traria com os demais filtros já aplicados; opções sem resultado ficam esmaecidas. País mostra as regiões e os 8 países com mais títulos, com "Ver todos os países" |
-| Memória | Menus abertos e fechados ficam guardados no navegador; Filmes, Séries e Subgênero abrem por padrão |
+| Memória | Menus abertos e fechados ficam guardados no navegador, separadamente para computador e celular |
 
-Os menus gravam nos mesmos campos dos filtros do celular, então busca, atalhos, "Limpar filtros", sorteio e atualização ao vivo continuam iguais. Script: `ux/side_menu.py`, última etapa do build.
+Os menus gravam nos mesmos campos de filtro de antes (que seguem no HTML, ocultos), então busca, atalhos, "Limpar filtros", sorteio e atualização ao vivo continuam iguais. Script: `ux/side_menu.py`, última etapa do build.
 
 ### Banner da home e espaço publicitário
 
