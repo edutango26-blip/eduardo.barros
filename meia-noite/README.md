@@ -164,7 +164,7 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 | Lançamento | Últimos 12 meses, 2026, 2025, décadas de 1970 a 2020, antes de 1970 |
 | Chegada ao streaming | Últimos 7 dias, 30 dias, 3 meses ou 12 meses |
 | País de origem | Regiões (fora dos Estados Unidos, Ásia, Europa, América Latina, países nórdicos) e 37 países; coproduções contam para todos os países |
-| Classificação indicativa | Livre a 12 anos, até 14, até 16, somente 18 |
+| Classificação indicativa | Livre, até 6, até 10, até 12, até 14, até 16 e somente 18 anos (todas as faixas oficiais; ver "Classificação indicativa em todos os títulos") |
 | Temporadas | Só em Séries: temporada única, 2 a 4, 5 ou mais |
 | Joias escondidas | IMDb 7+ com menos de 25 mil votos (110 títulos) |
 | Atalhos novos | Chegaram em 30 dias (55), Lançamentos recentes (65), Joias escondidas (110), Terror asiático (242) |
@@ -176,6 +176,33 @@ Na primeira visita o guia abre no modo **Capas**. Quem escolher Leitura ou Lista
 - **Datas ausentes:** o JustWatch marca ofertas antigas com uma data genérica de julho de 2000 (Netflix, Looke, Globoplay e MUBI). Essas chegadas ficam em branco e vão para o fim da ordenação por chegada.
 - **Atualizar pela internet** traz os mesmos campos e aplica as mesmas regras. Atualizações salvas antes desta versão recebem lançamento, país e classificação do acervo.
 - Scripts: `filters/fetch_meta.py` (coleta), `filters/enrich.py` (gravação nas fichas) e `filters/date_filters.py` (página).
+
+### Classificação indicativa em todos os títulos
+
+Todo título mostra o selo de classificação indicativa, nas cores oficiais do ClassInd, em todas as visualizações.
+
+| Onde | Como aparece |
+|---|---|
+| Capas | Selo ao lado da nota do IMDb, no canto inferior da capa; o rótulo de leitor de tela inclui a classificação |
+| Lista e Leitura | Selo depois da nota do IMDb |
+| Ficha | Selo na linha principal (IMDb · ano · duração) e, nos dados, o texto oficial ("Não recomendado para menores de 16 anos") |
+| Filtro e menu lateral | Todas as faixas oficiais, cada uma com o seu selo e a contagem de títulos: Livre, até 6, até 10, até 12, até 14, até 16 e somente 18 anos |
+
+| Faixa | Títulos | Cor do selo |
+|---|---|---|
+| Livre | 39 | Verde |
+| 6 anos | 0 | Rosa-fúcsia (faixa criada pela Portaria MJSP nº 1.048/2025) |
+| 10 anos | 33 | Azul |
+| 12 anos | 94 | Amarelo |
+| 14 anos | 407 | Laranja |
+| 16 anos | 625 | Vermelho |
+| 18 anos | 250 | Preto |
+| Não informada | 329 | Selo "?" e, na ficha, "Não informada no JustWatch Brasil" |
+
+- **Fonte:** JustWatch Brasil. Para os 329 títulos sem classificação, nenhuma fonte acessível trouxe o dado brasileiro: o portal oficial do ClassInd recusa consulta automatizada, o JustWatch não tem a classificação (nem por temporada) e o TMDB também não tem a linha do Brasil (amostra de 3 filmes, 0 com classificação brasileira). A classificação não é estimada a partir de outros países.
+- **Filtro:** "Até X anos" traz os títulos com classificação até X (incluindo Livre); títulos sem classificação informada ficam de fora quando há uma faixa escolhida.
+- **Atualizar pela internet** reconhece a faixa de 6 anos (6 ou A6) e as demais faixas, com ou sem o "A" da autoclassificação.
+- Script: `age/age_badge.py`, última etapa do build.
 
 ### True crime
 
